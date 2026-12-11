@@ -20,6 +20,7 @@ import ContextView from '../ContextView/context-view';
 import FhirServerEntry from '../FhirServerEntry/fhir-server-entry';
 import PatientEntry from '../PatientEntry/patient-entry';
 import CardDemo from '../CardDemo/card-demo';
+import PatientCard from '../PatientCard/patient-card';
 import { setLoadingStatus } from '../../actions/ui-actions';
 import { setHook } from '../../actions/hook-actions';
 
@@ -223,8 +224,13 @@ export class MainView extends Component {
 
     const container = !this.props.isCardDemoView ? (
       <div className={styles.container}>
-        {hookView}
-        <ContextView />
+        <aside className={styles.rail}>
+          <PatientCard />
+        </aside>
+        <main className={styles.workspace}>
+          {hookView}
+          <ContextView />
+        </main>
       </div>
     ) : (
       <div className={styles.container}>

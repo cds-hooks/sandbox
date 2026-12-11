@@ -9,7 +9,7 @@ import MuiButton from '@mui/material/Button';
 import { IconTrash } from '../../utils/iconMapping';
 
 import CardList from '../CardList/card-list';
-import PatientBanner from '../PatientBanner/patient-banner';
+import ViewPanel from '../ViewPanel/view-panel';
 import styles from './pama.css';
 import cdsExecution from '../../middleware/cds-execution';
 import * as types from '../../actions/action-types';
@@ -175,8 +175,7 @@ export class Pama extends Component {
 
     return (
       <div className={cx(styles.pama)}>
-        <h1 className={styles['view-title']}>PAMA Imaging</h1>
-        <PatientBanner />
+        <ViewPanel title="PAMA Imaging">
         <AsyncSelect
           placeholder="Search orders"
           defaultOptions={allProcedureCodings
@@ -249,6 +248,7 @@ export class Pama extends Component {
           takeSuggestion={this.props.takeSuggestion}
           onAppLaunch={this.props.launchApp}
         />
+        </ViewPanel>
       </div>
     );
   }

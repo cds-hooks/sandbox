@@ -132,7 +132,7 @@ class MessagePanel extends Component {
           expandIcon={this.state.isExpanded ? <IconChevronDown /> : <IconChevronRight />}
           className={styles['header-toggle']}
         >
-          <Typography variant="h6" fontWeight={700}>
+          <Typography fontSize={16} fontWeight={600}>
             {this.props.panelHeader}
           </Typography>
         </AccordionSummary>

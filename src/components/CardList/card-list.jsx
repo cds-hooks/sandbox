@@ -281,12 +281,6 @@ export class CardList extends Component {
       error: 3,
     };
 
-    const summaryColors = {
-      info: '#0079be',
-      warning: '#ffae42',
-      critical: '#c00',
-      error: '#333',
-    };
     const renderedCards = [];
     // Iterate over each card in the cards array
     this.props.cardResponses.cards
@@ -296,15 +290,14 @@ export class CardList extends Component {
 
         // -- Summary --
         const summarySection = (
-          <Typography
-            fontSize={18}
-            fontWeight={700}
-            color={summaryColors[card.indicator]}
-          >
-            {' '}
-            {card.summary}
-            {' '}
-          </Typography>
+          <div className={styles['card-header']}>
+            <Typography fontSize={16} fontWeight={700} color="text.primary">
+              {card.summary}
+            </Typography>
+            <span className={cx(styles.indicator, styles[`indicator-${card.indicator}`])}>
+              {card.indicator}
+            </span>
+          </div>
         );
 
         // -- Source --
@@ -447,7 +440,7 @@ export class CardList extends Component {
         );
 
         const builtCard = (
-          <Card key={cardInd} className={classes}>
+          <Card key={cardInd} className={classes} elevation={0} sx={{ bgcolor: '#f6f8fb' }}>
             <CardContent>
               {summarySection}
               {sourceSection}

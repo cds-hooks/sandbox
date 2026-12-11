@@ -1,8 +1,8 @@
 .rx-sign {
     height: auto;
     display: inline-block;
-    padding: 30px;
-    margin: 0 0 20px;
+    padding: 20px;
+    margin: 0;
     vertical-align: top;
     width: 100%;
 }
@@ -11,14 +11,6 @@
     width: 50%;
 }
 
-.view-title {
-    padding: 0 0 10px;
-    margin: 0 0 10px;
-    font-size: 1.5em;
-    letter-spacing: -0.025em;
-    color: #384E77; /* $color-primary */
-    border-bottom: 2px solid #eee;
-}
 
 .dose-instruction {
     padding: 5px 5px 0 0px;
@@ -34,7 +26,7 @@
 
 @media (max-width: 975px) {
     .rx-sign {
-        padding: 10px;
+        padding: 20px;
         display: inline-block;
         position: relative;
     }
