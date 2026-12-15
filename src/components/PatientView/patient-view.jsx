@@ -5,6 +5,7 @@ import cx from 'classnames';
 
 import CardList from '../CardList/card-list';
 import ViewPanel from '../ViewPanel/view-panel';
+import PatientChart from '../PatientChart/patient-chart';
 import styles from './patient-view.css';
 import cdsExecution from '../../middleware/cds-execution';
 
@@ -34,6 +35,7 @@ export const PatientView = (props) => {
         <CardList
           takeSuggestion={() => { }}
         />
+        <PatientChart />
       </ViewPanel>
     </div>
   );

@@ -494,39 +494,23 @@ export class CardList extends Component {
         <Box
           sx={{
             display: 'flex',
-            flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
-            padding: '60px 20px',
-            textAlign: 'center',
+            gap: 1.5,
+            padding: '12px 16px',
+            border: '1px solid #e1e7ef',
+            borderRadius: '8px',
+            backgroundColor: '#f6f8fb',
           }}
         >
-          <CheckCircleOutlineIcon
-            sx={{
-              fontSize: 64,
-              color: '#9e9e9e',
-              marginBottom: 2,
-            }}
-          />
-          <Typography
-            variant="h6"
-            sx={{
-              color: '#666',
-              fontWeight: 500,
-              marginBottom: 1,
-            }}
-          >
-            No recommendations to display
-          </Typography>
-          <Typography
-            variant="body2"
-            sx={{
-              color: '#999',
-              maxWidth: 400,
-            }}
-          >
-            All clear! No clinical decision support cards are available for this context.
-          </Typography>
+          <CheckCircleOutlineIcon sx={{ fontSize: 28, color: '#3c8156' }} />
+          <Box>
+            <Typography sx={{ fontSize: 15, fontWeight: 600 }}>
+              No recommendations to display
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              All clear! No clinical decision support cards are available for this context.
+            </Typography>
+          </Box>
         </Box>
       );
     }
