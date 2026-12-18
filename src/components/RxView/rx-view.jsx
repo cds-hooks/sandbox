@@ -21,7 +21,7 @@ import debounce from 'debounce';
 
 import cdsExecution from '../../middleware/cds-execution';
 import CardList from '../CardList/card-list';
-import PatientBanner from '../PatientBanner/patient-banner';
+import ViewPanel from '../ViewPanel/view-panel';
 import styles from './rx-view.css';
 import { createFhirResource } from '../../reducers/medication-reducers';
 
@@ -288,8 +288,7 @@ export class RxView extends Component {
 
     return (
       <div className={cx(styles['rx-view'], isHalfView)}>
-        <h1 className={styles['view-title']}>Rx View</h1>
-        <PatientBanner />
+        <ViewPanel title="Rx View">
         <form>
           <FormControl fullWidth margin="normal" className={styles['condition-select']}>
             <FormLabel>Treating</FormLabel>
@@ -371,6 +370,7 @@ export class RxView extends Component {
           </div>
         </form>
         <CardList takeSuggestion={this.props.takeSuggestion} />
+        </ViewPanel>
       </div>
     );
   }

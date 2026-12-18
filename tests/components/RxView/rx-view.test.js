@@ -178,8 +178,7 @@ describe('RxView component', () => {
   it('has default view elements', () => {
     setup(patient, medListPhase, prescription);
     const { container } = renderComponent();
-    // PatientBanner
-    expect(container.querySelector('.patient-banner-text')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Rx View' })).toBeInTheDocument();
     // Condition select (react-select renders a hidden input with name attribute)
     expect(container.querySelector('[name="condition-input"]')).toBeTruthy();
     // Medication text field

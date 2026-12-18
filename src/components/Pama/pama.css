@@ -2,8 +2,8 @@
 .pama {
   height: auto;
   display: inline-block;
-  padding: 30px;
-  margin: 0 0 20px;
+  padding: 20px;
+  margin: 0;
   vertical-align: top;
   width: 100%;
 }
@@ -11,7 +11,8 @@
 .rating-box {
   margin-top: 1em;
   border-radius: 5px;
-  border: 1px solid #384E77;
+  border: 1px solid #e1e7ef;
+  background: #f6f8fb;
   padding: 5px;
 }
 
@@ -23,18 +24,10 @@
   width: 50%;
 }
 
-.view-title {
-  padding: 0 0 10px;
-  margin: 0 0 10px;
-  font-size: 1.5em;
-  letter-spacing: -0.025em;
-  color: #384E77; /* $color-primary */
-  border-bottom: 2px solid #eee;
-}
 
 @media (max-width: 975px) {
   .pama {
-    padding: 10px;
+    padding: 20px;
     display: inline-block;
     position: relative;
   }

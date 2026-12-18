@@ -1,0 +1,158 @@
+.chart {
+  margin-top: 20px;
+}
+
+.vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.vital {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: #f6f8fb;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+}
+
+.vital-label {
+  font-size: .75rem;
+  color: #5f6b7a;
+}
+
+.vital-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0a0a0a;
+  white-space: nowrap;
+}
+
+.vital-unit {
+  margin-left: 3px;
+  font-size: .75rem;
+  font-weight: 400;
+  color: #5f6b7a;
+}
+
+.vital-date {
+  font-size: .6875rem;
+  color: #5f6b7a;
+  min-height: 1em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.section {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+}
+
+.section-wide {
+  grid-column: 1 / -1;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: .875rem;
+  font-weight: 700;
+  color: #00498d;
+}
+
+.empty {
+  margin: 0;
+  font-size: .8125rem;
+  color: #5f6b7a;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid #eef2f6;
+  font-size: .875rem;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-sub {
+  font-size: .75rem;
+  color: #5f6b7a;
+}
+
+.row-meta {
+  flex: 0 0 auto;
+  font-size: .75rem;
+  color: #5f6b7a;
+  white-space: nowrap;
+}
+
+.labs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .8125rem;
+}
+
+.labs th,
+.labs td {
+  padding: 5px 0;
+  border-top: 1px solid #eef2f6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.labs tr:first-child th,
+.labs tr:first-child td {
+  border-top: 0;
+}
+
+.labs th {
+  font-weight: 400;
+  padding-right: 10px;
+}
+
+.lab-value {
+  white-space: nowrap;
+  font-weight: 600;
+  padding-right: 10px;
+}
+
+.labs td.row-meta {
+  text-align: right;
+}
+
+.lab-flag {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fde4e4;
+  color: #a31515;
+  font-size: .6875rem;
+  font-weight: 400;
+}

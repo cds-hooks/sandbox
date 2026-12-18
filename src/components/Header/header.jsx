@@ -66,6 +66,10 @@ const propTypes = {
    * Function to toggle the state of the Card Demo view or mock-EHR view
    */
   toggleCardDemoView: PropTypes.func.isRequired,
+  /**
+   * Base URL of the FHIR server in context
+   */
+  fhirServer: PropTypes.string,
 };
 
 /**
@@ -282,48 +286,53 @@ export class Header extends Component {
 
     return (
       <div>
-        <AppBar position="static" sx={{ backgroundColor: '#384e77' }}>
-          <Toolbar>
-            {/* Logo */}
-            <Box sx={{ display: 'flex', alignItems: 'center', mr: 2 }}>
+        <AppBar position="static" elevation={0} color="inherit" className={styles['app-bar']}>
+          <Toolbar className={styles['top-bar']}>
+            <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
               <img src={cdsHooksLogo} alt="" height="30" width="30" />
-              <b className={styles['logo-title']}>CDS Hooks Sandbox</b>
+              <span className={styles['logo-title']}>
+                <span className={styles['logo-cds']}>CDS</span>
+                <span className={styles['logo-hooks']}>Hooks</span>
+                <span className={styles['logo-sandbox']}>Sandbox</span>
+              </span>
             </Box>
-
-            {/* Navigation tabs */}
-            {!this.props.isCardDemoView && (
-              <Box sx={{ flexGrow: 1 }}>
-                <div className={styles['nav-tabs']}>
-                  <div className={styles['nav-container']}>
-                    <button className={this.getNavClasses('patient-view')} onClick={() => this.switchHook('patient-view')}>Patient View</button>
-                    <button className={this.getNavClasses('rx-view')} onClick={() => this.switchHook('order-select', 'rx-view')}>Rx View</button>
-                    <button className={this.getNavClasses('rx-sign')} onClick={() => this.switchHook('order-sign', 'rx-sign')}>Rx Sign</button>
-                    <button className={this.getNavClasses('pama')} onClick={() => this.switchHook('order-select', 'pama')}>PAMA Imaging</button>
-                  </div>
-                </div>
-              </Box>
+            {this.props.fhirServer && (
+              <div className={styles['fhir-server']} title={this.props.fhirServer}>
+                <span className={styles['fhir-server-label']}>FHIR server</span>
+                <span className={styles['fhir-server-url']}>{this.props.fhirServer}</span>
+              </div>
             )}
-
-            {this.props.isCardDemoView && <Box sx={{ flexGrow: 1 }} />}
-
-            {/* Card Demo toggle button */}
             <IconButton
               onClick={this.props.toggleCardDemoView}
-              sx={{ color: 'white', mr: 1 }}
+              title={this.props.isCardDemoView ? 'Back to EHR view' : 'Card Demo'}
+              className={styles['header-icon']}
             >
               {this.props.isCardDemoView ? <IconLeft /> : <IconEdit />}
             </IconButton>
-
-            {/* Settings gear icon */}
             <IconButton
               onClick={this.openSettingsMenu}
               ref={this.setSettingsNode}
-              sx={{ color: 'white' }}
+              title="Settings"
+              className={styles['header-icon']}
             >
               <IconSettings height="1.2em" width="1.2em" />
               <IconChevronDown height="1em" width="1em" />
             </IconButton>
           </Toolbar>
+          <nav className={styles['nav-tabs']}>
+            {!this.props.isCardDemoView ? (
+              <div className={styles['nav-container']}>
+                <button className={this.getNavClasses('patient-view')} onClick={() => this.switchHook('patient-view')}>Patient View</button>
+                <button className={this.getNavClasses('rx-view')} onClick={() => this.switchHook('order-select', 'rx-view')}>Rx View</button>
+                <button className={this.getNavClasses('rx-sign')} onClick={() => this.switchHook('order-sign', 'rx-sign')}>Rx Sign</button>
+                <button className={this.getNavClasses('pama')} onClick={() => this.switchHook('order-select', 'pama')}>PAMA Imaging</button>
+              </div>
+            ) : (
+              <div className={styles['nav-container']}>
+                <span className={cx(styles['nav-links'], styles['active-link'])}>Card Demo</span>
+              </div>
+            )}
+          </nav>
         </AppBar>
 
         <DeprecationBanner />
@@ -368,6 +377,7 @@ const mapStateToProps = (appStore) => ({
   patientId: appStore.patientState.currentPatient.id,
   isCardDemoView: appStore.cardDemoState.isCardDemoView,
   isSecuredSandbox: appStore.fhirServerState.accessToken,
+  fhirServer: appStore.fhirServerState.currentFhirServer,
 });
 
 const mapDispatchToProps = (dispatch) => ({

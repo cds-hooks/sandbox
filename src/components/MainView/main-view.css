@@ -1,24 +1,37 @@
 .container {
-  min-height: 100vh;
+  min-height: calc(100vh - 108px);
   width: 100%;
   display: flex;
+  background: #ecf1f8;
+}
+
+.rail {
+  flex: 0 0 300px;
+  padding: 20px;
+  background: #00498d;
+}
+
+.workspace {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
   overflow: hidden;
   position: relative;
-  padding-top: 70px;
 }
 
 .pin {
-  position: fixed;
+  position: sticky;
   top: 0;
-  width: 100%;
-  height: inherit;
   z-index: 100;
 }
 
 @media (max-width: 975px) {
   .container {
-    display: inline-block;
     display: block;
-    height: auto;
+  }
+
+  .workspace {
+    display: block;
   }
 }

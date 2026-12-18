@@ -68,22 +68,9 @@ describe('PatientView component', () => {
     mockStore = mockStoreWrapper(storeState);
   });
 
-  it('contains relevant messages for missing patient in context', () => {
-    storeState = {
-      ...storeState,
-      hookState: {
-        currentHook: 'patient-view',
-        isContextVisible: true
-      },
-      patientState: {
-        currentPatient: {}
-      },
-    };
-    mockStore = mockStoreWrapper(storeState);
+  it('renders the view panel', () => {
     const { container } = renderComponent();
-    expect(container.textContent).toContain('Missing Name');
-    expect(container.textContent).toContain('Missing DOB');
-    expect(container.textContent).toContain('Missing Patient ID');
+    expect(container.querySelector('h1').textContent).toEqual('Patient View');
   });
 
   it('hides the view beyond the context toggle if context view status is set to false', () => {
