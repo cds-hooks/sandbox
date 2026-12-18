@@ -14,6 +14,19 @@ const propTypes = {
 const PLACEHOLDER_VITALS = ['Blood pressure', 'Heart rate', 'Temperature', 'Weight', 'BMI']
   .map((label) => ({ key: label, label }));
 
+function VitalValue({ value }) {
+  if (!value) {return <span className={styles['vital-value']}>-</span>;}
+  const [number, ...unit] = value.split(' ');
+  return (
+    <span className={styles['vital-value']}>
+      {number}
+      {unit.length > 0 && <span className={styles['vital-unit']}>{unit.join(' ')}</span>}
+    </span>
+  );
+}
+
+VitalValue.propTypes = { value: PropTypes.string };
+
 export function formatDate(date) {
   return date ? moment(date).format('D MMM YYYY') : '';
 }
@@ -59,7 +72,7 @@ export function PatientChart({ fhirServer, patientId, accessToken }) {
           .map((vital) => (
             <li key={vital.key} className={styles.vital}>
               <span className={styles['vital-label']}>{vital.label}</span>
-              <span className={styles['vital-value']}>{vital.value || '-'}</span>
+              <VitalValue value={vital.value} />
               <span className={styles['vital-date']}>{formatDate(vital.date)}</span>
             </li>
           ))}

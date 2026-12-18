@@ -27,10 +27,17 @@
 }
 
 .vital-value {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: #0a0a0a;
   white-space: nowrap;
+}
+
+.vital-unit {
+  margin-left: 3px;
+  font-size: .75rem;
+  font-weight: 400;
+  color: #5f6b7a;
 }
 
 .vital-date {

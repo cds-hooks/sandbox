@@ -26,7 +26,8 @@ describe('PatientChart component', () => {
     });
     render(<PatientChart fhirServer="http://fhir.test" patientId="p1" />);
 
-    expect(await screen.findByText('128/82 mmHg')).toBeInTheDocument();
+    expect(await screen.findByText('128/82')).toBeInTheDocument();
+    expect(screen.getByText('mmHg')).toBeInTheDocument();
     expect(mockRetrieve).toHaveBeenCalledWith('http://fhir.test', 'p1', undefined);
     expect(screen.queryByText('Heart rate')).not.toBeInTheDocument();
     expect(screen.getByText('10 Jul 2020', { selector: 'span' })).toBeInTheDocument();
